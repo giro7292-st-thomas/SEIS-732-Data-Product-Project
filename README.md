@@ -37,3 +37,29 @@ https://github.com/giro7292-st-thomas/SEIS-732-Data-Product-Project/blob/main/sq
 
 #### 04_acceptance
 https://github.com/giro7292-st-thomas/SEIS-732-Data-Product-Project/blob/main/sql/04_acceptance.sql
+
+### P3
+
+#### p3-serving
+https://github.com/giro7292-st-thomas/SEIS-732-Data-Product-Project/blob/main/docs/p3-serving.md
+
+#### Section 5 & 6 of p2-build
+https://github.com/giro7292-st-thomas/SEIS-732-Data-Product-Project/blob/main/docs/p2-build.md
+
+#### 05_serving
+https://github.com/giro7292-st-thomas/SEIS-732-Data-Product-Project/blob/main/sql/05_serving.sql
+
+#### 06_check_serving
+https://github.com/giro7292-st-thomas/SEIS-732-Data-Product-Project/blob/main/sql/06_check_serving.sql
+
+#### 07_rerun_check
+https://github.com/giro7292-st-thomas/SEIS-732-Data-Product-Project/blob/main/sql/07_rerun_check.sql
+
+#### 08_change_trace
+https://github.com/giro7292-st-thomas/SEIS-732-Data-Product-Project/blob/main/sql/08_change_trace.sql
+
+
+
+
+
+
