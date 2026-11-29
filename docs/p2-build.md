@@ -121,6 +121,9 @@ These steps were run in this order on 2026-11-15; the saved results (881,554 Raw
 11. **Run the acceptance checks.** [`04_acceptance.sql`](https://github.com/giro7292-st-thomas/SEIS-732-Data-Product-Project/blob/main/sql/04_acceptance.sql), Checks 1 and 2
     - Requires step 9 and is read-only.
     - **Save:** both results (Section 3 table).
+12. **Create a serving layer.** [`05_serving.sql`](https://github.com/giro7292-st-thomas/SEIS-732-Data-Product-Project/blob/main/sql/05_serving.sql)
+    - Requires steps 6–9 (reads `fact_storm_event`, `dim_state`, `dim_date`, `hazard_map`). Run after step 11 passes.
+    - Creates `storm_risk_serving` if missing; replaces the view. A view stores no data, so it always reflects the current fact and the current `hazard_map` grouping.
 
 **Notes:**
 - `fact_storm_event` takes `hazard_key` from `hazard_map`. If `hazard_map` is rebuilt, rerun step 9 and then steps 10–11, or the fact will point to renumbered keys.
