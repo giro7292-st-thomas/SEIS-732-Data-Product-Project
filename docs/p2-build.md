@@ -143,9 +143,14 @@ Result: Expected and Observed match (299 deaths and 44.1% of Texas direct deaths
 
 | Value | Expected (from Raw) | Observed (Serving) | Match |
 |:------|--------------------:|-------------------:|:------|
-| `deaths_direct` (Texas, Flood) | 299 | 299 | T |
-| `share_deaths_direct` (Texas, Flood) | 0.441 | 0.441 | T |
+| `deaths_direct` (Texas, Flood) | 299 | 299 | True |
+| `share_deaths_direct` (Texas, Flood) | 0.441 | 0.441 | True |
 | Texas total `deaths_direct` (denominator) | 678 | — | — |
 
+Serving column explained:
+- `srv_state_hazard_shares.deaths_direct` sums Curated `fact_storm_event.deaths_direct` (one row per `event_id`, from the selection rule) for rows where `event_type` maps to the current `hazard_map.event_group`, filtered to `dim_state.geo_type` in (`STATE`, `DC`), grouped by `state_key` and `event_group`.
+- `share_deaths_direct` divides the sum by the same state's total `deaths_direct` across all hazard groups.
+- `rank_deaths_direct` ranks the groups within the state by `deaths_direct` (1 = most; NULL when the group has 0 deaths).
+
 #### AI Disclaimer
-AI was used to write the SQL for ingestion, curation, and acceptance; since the dataset is manageable in excel, I was able to review the anticipated selection rule and row counts in a different environment in addition to BigQuery. Further, AI assisted with the SQL creation for the checks by converting the description of what I wanted to check into code; this was first validated on a small scale (examining one state/FIPS code) before applying to the entire dataset. External sources were also referenced when researching FIPS codes along with gaining an understanding of how SQL mapping works. AI was also used for formatting tables and general text markup.
+AI was used to write the SQL for ingestion, curation, acceptance, and serving; since the dataset is manageable in excel, I was able to review the anticipated selection rule and row counts in a different environment in addition to BigQuery. Further, AI assisted with the SQL creation for the checks by converting the description of what I wanted to check into code; this was first validated on a small scale (examining one state/FIPS code) before applying to the entire dataset. External sources were also referenced when researching FIPS codes along with gaining an understanding of how SQL mapping works. AI was also used for formatting tables and general text markup.
