@@ -154,6 +154,39 @@ Serving column explained:
 
 #### 6. Change one number and trace it (Part 3 of P3)
 
+Rerun with the same input: [`sql/07_rerun_check.sql`](https://github.com/giro7292-st-thomas/SEIS-732-Data-Product-Project/blob/main/sql/07_rerun_check.sql)
+
+Created a copy of Serving, reran steps 1–14, and compared the new Serving rows with the saved copy.
+
+| Value | Before rerun | After rerun |
+|:------|-------------:|------------:|
+| Source tables `last_modified` (step 2) | 2026-11-15 04:58 UTC | 2026-11-29 04:54:03.707000 UTC |
+| Raw rows | 881,554 | 881,554 |
+| Curated fact rows | 653,920 | 653,920 |
+| Serving rows | 750 | 750 |
+| Rows only in before / only in after | — | 0 / 0 |
+
+Result: Serving rows and values match exactly after the rerun. `loaded_at` (Raw) and `load_date` (fact) change but do not affect Serving.
+
+Change one number: [`sql/08_change_trace.sql`](https://github.com/giro7292-st-thomas/SEIS-732-Data-Product-Project/blob/main/sql/08_change_trace.sql)
+
+- Number changed: `deaths_direct` on one Texas flood event (`event_id` 1120692, `event_type` flash flood), raised by 10 from 1 to 11. The event has only one Raw row, so the selection rule keeps the changed row.
+- Steps rerun: `dim_state`, `hazard_map`, `fact_storm_event`, and the Serving view which are the steps that read Raw.
+
+| Layer | Object and field | Before | After | Change |
+|:------|:-----------------|-------:|------:|:-------|
+| Raw (test) | `raw_storm_events.deaths_direct`, event 1120692 | 1 | 11 | +10 (the `UPDATE`) |
+| Curated | `fact_storm_event.deaths_direct`, event 1120692 | 1 | 11 | +10 |
+| Curated | `fact_storm_event` total `deaths_direct` | 7,293 | 7,303 | +10 |
+| Curated | `fact_storm_event` rows | 653,920 | 653,920 | none |
+| Serving | Texas Flood `deaths_direct` | 299 | 309 | +10 |
+| Serving | Texas Flood `deaths_total` | 310 | 320 | +10 |
+| Serving | Texas Flood `share_deaths_direct` | 0.441 | 0.449 | +0.8 percentage points |
+| Serving | Texas Flood `rank_deaths_direct` | 1 | 1 | none |
+| Serving | Other Texas groups `share_deaths_direct` | — | — | 12 rows, each slightly lower |
+| Serving | Rows changed outside Texas | — | 0 | none |
+
+- What the change shows: Changing one death on one Raw row raises that event's count in the fact by exactly 10 and adds no additional rows. In Serving, it raises Texas Flood's death totals by 10. It also changes the share for every other Texas group that has deaths, because the state total (the denominator) grew. No other state changes.
 
 #### AI Disclaimer
 AI was used to write the SQL for ingestion, curation, acceptance, and serving; since the dataset is manageable in excel, I was able to review the anticipated selection rule and row counts in a different environment in addition to BigQuery. Further, AI assisted with the SQL creation for the checks by converting the description of what I wanted to check into code; this was first validated on a small scale (examining one state/FIPS code) before applying to the entire dataset. External sources were also referenced when researching FIPS codes along with gaining an understanding of how SQL mapping works. AI was also used for formatting tables and general text markup.
