@@ -131,7 +131,7 @@ These steps were run in this order on 2026-11-15; the saved results (881,554 Raw
 
 Limitation and next step: the `hazard_map` has the Type 2 fields (`valid_from`, `valid_to`, `is_current`) configured, but its created with `CREATE OR REPLACE` and numbers `map_key` with `ROW_NUMBER()`. Each label will therefore has only one version, and a rebuild would erase any closed versions and could renumber the keys the fact refers to. The history design is in place but not yet exercised. The next concrete step is to replace the full rebuild method in place with a versioned change and demonstrate versioning on one real label. My plan is to move storm surge/tide from Coastal Flood to Tropical Cyclone.
 
-#### Check one serving number (P3)
+#### 5. Check one serving number (P3)
 
 Number checked: Texas, `event_group = 'Flood'`: `srv_state_hazard_shares.deaths_direct` and `share_deaths_direct`.
 
@@ -151,6 +151,9 @@ Serving column explained:
 - `srv_state_hazard_shares.deaths_direct` sums Curated `fact_storm_event.deaths_direct` (one row per `event_id`, from the selection rule) for rows where `event_type` maps to the current `hazard_map.event_group`, filtered to `dim_state.geo_type` in (`STATE`, `DC`), grouped by `state_key` and `event_group`.
 - `share_deaths_direct` divides the sum by the same state's total `deaths_direct` across all hazard groups.
 - `rank_deaths_direct` ranks the groups within the state by `deaths_direct` (1 = most; NULL when the group has 0 deaths).
+
+#### 6. Change one number and trace it (Part 3 of P3)
+
 
 #### AI Disclaimer
 AI was used to write the SQL for ingestion, curation, acceptance, and serving; since the dataset is manageable in excel, I was able to review the anticipated selection rule and row counts in a different environment in addition to BigQuery. Further, AI assisted with the SQL creation for the checks by converting the description of what I wanted to check into code; this was first validated on a small scale (examining one state/FIPS code) before applying to the entire dataset. External sources were also referenced when researching FIPS codes along with gaining an understanding of how SQL mapping works. AI was also used for formatting tables and general text markup.
