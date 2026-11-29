@@ -131,5 +131,21 @@ These steps were run in this order on 2026-11-15; the saved results (881,554 Raw
 
 Limitation and next step: the `hazard_map` has the Type 2 fields (`valid_from`, `valid_to`, `is_current`) configured, but its created with `CREATE OR REPLACE` and numbers `map_key` with `ROW_NUMBER()`. Each label will therefore has only one version, and a rebuild would erase any closed versions and could renumber the keys the fact refers to. The history design is in place but not yet exercised. The next concrete step is to replace the full rebuild method in place with a versioned change and demonstrate versioning on one real label. My plan is to move storm surge/tide from Coastal Flood to Tropical Cyclone.
 
+#### Check one serving number (P3)
+
+Number checked: Texas, `event_group = 'Flood'`: `srv_state_hazard_shares.deaths_direct` and `share_deaths_direct`.
+
+Expected-value query: [`sql/06_check_serving.sql`](https://github.com/giro7292-st-thomas/SEIS-732-Data-Product-Project/blob/main/sql/06_check_serving.sql)
+
+What the comparison checks: The expected value comes straight from `raw_storm_events` by counting each event once, so it skips the fact table and the Serving view. A match means Texas flood deaths come through Curated and Serving without being lost or duplicated. It does not test whether my hazard groupings are correct, since both sides use the same `hazard_map`.
+
+Result: Expected and Observed match (299 deaths and 44.1% of Texas direct deaths) so the serving value can be trusted.
+
+| Value | Expected (from Raw) | Observed (Serving) | Match |
+|:------|--------------------:|-------------------:|:------|
+| `deaths_direct` (Texas, Flood) | 299 | 299 | T |
+| `share_deaths_direct` (Texas, Flood) | 0.441 | 0.441 | T |
+| Texas total `deaths_direct` (denominator) | 678 | — | — |
+
 #### AI Disclaimer
 AI was used to write the SQL for ingestion, curation, and acceptance; since the dataset is manageable in excel, I was able to review the anticipated selection rule and row counts in a different environment in addition to BigQuery. Further, AI assisted with the SQL creation for the checks by converting the description of what I wanted to check into code; this was first validated on a small scale (examining one state/FIPS code) before applying to the entire dataset. External sources were also referenced when researching FIPS codes along with gaining an understanding of how SQL mapping works. AI was also used for formatting tables and general text markup.
