@@ -58,6 +58,10 @@ https://github.com/giro7292-st-thomas/SEIS-732-Data-Product-Project/blob/main/sq
 #### 08_change_trace
 https://github.com/giro7292-st-thomas/SEIS-732-Data-Product-Project/blob/main/sql/08_change_trace.sql
 
+### P4 Part 1
+
+
+
 
 
 
