@@ -10,9 +10,9 @@
 
 ## How to read it
 
-**Dates:** every number covers NOAA storm events that **began** between 2016-01-01 and 2025-12-31. The dashboard has no date filter; all values are 10-year totals.
+**Dates:** every chart and indicator covers NOAA storm events that began between 2016-01-01 through 2025-12-31. The dashboard has no date filter as all values are 10-year totals.
 
-**Places:** the 50 states and DC. Territories and NOAA marine/offshore zones are not included.
+**Places:** the 50 U.S. states and DC. Territories and NOAA marine/offshore zones are not included.
 
 **Choose a state** in the **State** drop-down at the top right. Every scorecard and chart then shows that state only.
 
@@ -32,6 +32,13 @@
 ## Follow one result back to its source
 
 ## When the data was updated and how to refresh it
+
+Last updated: the `data loaded` box at the bottom left of the dashboard shows when Raw was loaded last. As of recent: Raw loaded Nov 29, 2026, 5:22 PM, from NOAA source tables last modified 2026-11-29 04:54 UTC. Dates covered: 2016-01-01 to 2025-12-31.
+
+**To refresh:**
+1. In BigQuery, run build-note steps 1–13 `p2-build.md` Section 4, step 13 is `09_dashboard.sql`. Confirm that the expected counts match (881,554 Raw rows, 653,920 events, 750 Serving rows) or that any change is explained by a source change.
+2. The dashboard is built on BigQuery views and will pick up the new data without any change to the report.
+3. Data Studio caches BigQuery results for up to 12 hours. To see new data right away, use the report's `Refresh data` button.
 
 ## What to watch out for
 
