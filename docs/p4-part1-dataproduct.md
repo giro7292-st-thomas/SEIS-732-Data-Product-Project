@@ -31,6 +31,18 @@
 
 ## Follow one result back to its source
 
+**Result:** With State = Texas, the "Direct Deaths by Hazard Group" chart shows Flood as the top hazard with 299 direct deaths.
+
+| Layer | Where the 299 comes from | Code |
+|:------|:-------------------------|:-----|
+| Dashboard | Flood bar, Texas selected | - |
+| Serving | `srv_state_hazard_shares.deaths_direct`: Texas Flood events summed | [`05_serving.sql`](../sql/05_serving.sql) |
+| Curated | `fact_storm_event.deaths_direct`: each event counted once | [`03_curate.sql`](../sql/03_curate.sql) |
+| Raw | `raw_storm_events.deaths_direct`: unchanged copy of NOAA | [`02_ingest.sql`](../sql/02_ingest.sql) |
+| Source | NOAA `storms_2016` to `storms_2025` (BigQuery public data) | — |
+
+**Verified:** [`06_check_serving.sql`](../sql/06_check_serving.sql) recalculates 299 directly from Raw and gets the same number.
+
 ## When the data was updated and how to refresh it
 
 Last updated: the `data loaded` box at the bottom left of the dashboard shows when Raw was loaded last. As of recent: Raw loaded Nov 29, 2026, 5:22 PM, from NOAA source tables last modified 2026-11-29 04:54 UTC. Dates covered: 2016-01-01 to 2025-12-31.
