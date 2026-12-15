@@ -26,7 +26,7 @@
 - **Hazard group:** this project's grouping of NOAA's 54 event types into 17 groups (for example, *flash flood*, *flood* and *heavy rain* form Flood). The full list is in `03_curate.sql` under "Create hazard_map". All ten years use today's grouping.
 - **Direct deaths:** deaths NOAA attributes directly to the hazard (ex, drowning in floodwater).
 - **Indirect deaths:** deaths the hazard contributed to but did not cause directly (ex, a car crash on an icy road or a heart attack while shoveling snow).
-- **Damage:** NOAA's estimated dollars, as reported in the year of the event and not adjusted for inflation.
+- **Damage:** NOAA's estimated dollars, as reported in the year of the event and is not adjusted for inflation.
 - **Share:** a hazard group's value divided by the state's total for the same measure. Shares are stored in Serving (`share_*` fields) and used in the trace below; the dashboard shows the totals they are based on.
 
 ## Follow one result back to its source
