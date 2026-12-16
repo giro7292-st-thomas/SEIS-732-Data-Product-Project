@@ -1,6 +1,6 @@
 # Storm Hazard Dashboard: guide for readers
 
-**Open the dashboard:** [Click Here](https://datastudio.google.com/reporting/df546ea1-bb28-458b-801e-fce49196565d)
+###**Open the dashboard:** [Click Here](https://datastudio.google.com/reporting/df546ea1-bb28-458b-801e-fce49196565d)
 
 ## Who it is for and what it answers
 
