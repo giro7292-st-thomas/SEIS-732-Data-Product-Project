@@ -39,7 +39,7 @@
 | Serving | `srv_state_hazard_shares.deaths_direct`: Texas Flood events summed | [`05_serving.sql`](../sql/05_serving.sql) |
 | Curated | `fact_storm_event.deaths_direct`: each event counted once | [`03_curate.sql`](../sql/03_curate.sql) |
 | Raw | `raw_storm_events.deaths_direct`: unchanged copy of NOAA | [`02_ingest.sql`](../sql/02_ingest.sql) |
-| Source | NOAA `storms_2016` to `storms_2025` (BigQuery public data) | — |
+| Source | NOAA `storms_2016` to `storms_2025` (BigQuery public data) | - |
 
 **Verified:** [`06_check_serving.sql`](../sql/06_check_serving.sql) recalculates 299 directly from Raw and gets the same number.
 
@@ -48,9 +48,9 @@
 Last updated: the `data loaded` box at the bottom left of the dashboard shows when Raw was loaded last. As of recent: Raw loaded Nov 29, 2026, 5:22 PM, from NOAA source tables last modified 2026-11-29 04:54 UTC. Dates covered: 2016-01-01 to 2025-12-31.
 
 **To refresh:**
-1. In BigQuery, run build-note steps 1–13 `p2-build.md` Section 4, step 13 is `09_dashboard.sql`. Confirm that the expected counts match (881,554 Raw rows, 653,920 events, 750 Serving rows) or that any change is explained by a source change.
+1. In BigQuery, run build-note steps 1-13 `p2-build.md` Section 4, step 13 is `09_dashboard.sql`. Confirm that the expected counts match (881,554 Raw rows, 653,920 events, 750 Serving rows) or that any change is explained by a source change.
 2. The dashboard is built on BigQuery views and will pick up the new data without any change to the report.
-3. Data Studio caches BigQuery results for up to 12 hours. To see new data right away, use the report's `Refresh data` button.
+3. To see new data right away, use the report's `Refresh data` button.
 
 ## What to watch out for
 
