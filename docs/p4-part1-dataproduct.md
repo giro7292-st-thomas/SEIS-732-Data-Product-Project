@@ -54,7 +54,7 @@ Last updated: the `data loaded` box at the bottom left of the dashboard shows wh
 
 ## What to watch out for
 
-- The grouping affects the ranking. Hazard groups are specific to this project, and are not controlled by NOAA. Moving one event type to a different group can change which group ranks first.
-- One large event can dominate the charts. These are 10-year totals; a single hurricane or winter storm can account for most of a state's deaths or damage.
-- Not per person or per area. Totals are not adjusted for population or state size, so compare hazards within a state rather than ranking states against each other.
-- No trend over time. The dashboard shows 10-year totals, not year-by-year change.
+- The grouping affects the ranking: Hazard groups are specific to this project, and are not controlled by NOAA. Moving one event type to a different group can change which group ranks first.
+- One large event can dominate the charts: These are 10-year totals meaning a single hurricane or winter storm can account for most of a state's deaths or damage.
+- Not per person or per area: Totals are not adjusted for population or state size, so compare hazards within a state rather than ranking states against each other.
+- No trend over time: The dashboard shows 10-year totals, not year-by-year change.
